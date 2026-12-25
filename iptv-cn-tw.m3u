@@ -51,8 +51,6 @@ https://live.264788.xyz/channel/xinjiangweishi?streamid=4f481f56ae39ce5d24203471
 http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
 #EXTINF:-1 tvg-name="浙江卫视" tvg-id="浙江卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/浙江卫视.png" group-title="卫视频道", 浙江卫视
 https://ali-m-l.cztv.com/channels/lantian/channel001/1080p.m3u8
-#EXTINF:-1 tvg-name="东方卫视" tvg-id="东方卫视" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视.png" group-title="卫视频道", 东方卫视
-http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
 #EXTINF:-1 tvg-name="黑龙江卫视" tvg-id="黑龙江卫视" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/黑龙江卫视.png" group-title="卫视频道", 黑龙江卫视
 https://idclive.hljtv.com:4430/live/hljws_own.m3u8
 #EXTINF:-1 tvg-name="内蒙古卫视" tvg-id="内蒙古卫视" tvg-logo="https://www.xn--rgv465a.top/tvlogo/内蒙古卫视.png" group-title="卫视频道", 内蒙古卫视
@@ -63,3 +61,41 @@ https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8
 https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 #EXTINF:-1 tvg-name="苏州4K" tvg-id="苏州4K" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/苏州4K.png" group-title="卫视频道", 苏州4K
 https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8
+#EXTINF:-1 tvg-name="CCTV4K" tvg-id="CCTV4K" group-title="超高清4K",CCTV4K
+http://198.204.228.26/live/cctv4k.m3u8
+#EXTINF:-1 tvg-name="CCTV8K" tvg-id="CCTV8K" group-title="超高清4K",CCTV8K
+http://192.151.150.154/live/cctv8k.m3u8
+#EXTINF:-1 tvg-name="湖南卫视4K" tvg-id="湖南卫视4K" group-title="超高清4K",湖南卫视4K
+http://38.75.136.137:98/gslb/dsdqpub/hnws4k.m3u8?auth=testpub
+#EXTINF:-1 tvg-name="四川卫视4K" tvg-id="四川卫视4K" group-title="超高清4K",四川卫视4K
+http://107.150.60.122/live/scws4k.m3u8
+#EXTINF:-1 tvg-name="贵州卫视4K" tvg-id="贵州卫视4K" group-title="超高清4K",贵州卫视4K
+https://gc6b9g2jvpee.gzstv.com/live/20261203zbtest_4K.m3u8
+#EXTINF:-1 tvg-name="周星驰电影" tvg-id="周星驰电影" group-title="中文轮播",周星驰电影
+https://live.metshop.top/huya/11342412
+#EXTINF:-1 tvg-name="成龙电影" tvg-id="成龙电影" group-title="中文轮播",成龙电影
+https://live.metshop.top/huya/11342386
+#EXTINF:-1 tvg-name="李连杰电影" tvg-id="李连杰电影" group-title="中文轮播",李连杰电影
+https://live.metshop.top/huya/11342390
+#EXTINF:-1 tvg-name="林正英电影" tvg-id="林正英电影" group-title="中文轮播",林正英电影
+https://live.metshop.top/huya/11342421
+#EXTINF:-1 tvg-name="功夫电影" tvg-id="功夫电影" group-title="中文轮播",功夫电影
+https://live.metshop.top/huya/11352941
+#EXTINF:-1 tvg-name="武侠电影" tvg-id="武侠电影" group-title="中文轮播",武侠电影
+https://live.metshop.top/huya/11342427
+#EXTINF:-1 tvg-name="枪战电影" tvg-id="枪战电影" group-title="中文轮播",枪战电影
+https://live.metshop.top/huya/21059579
+#EXTINF:-1 tvg-name="沈腾电影" tvg-id="沈腾电影" group-title="中文轮播",沈腾电影
+https://live.metshop.top/huya/11601968
+#EXTINF:-1 tvg-name="刘德华电影" tvg-id="刘德华电影" group-title="中文轮播",刘德华电影
+https://live.metshop.top/huya/11342424
+#EXTINF:-1 tvg-name="古天乐电影" tvg-id="古天乐电影" group-title="中文轮播",古天乐电影
+https://live.metshop.top/huya/29982675
+#EXTINF:-1 tvg-name="战争电影" tvg-id="战争电影" group-title="中文轮播",战争电影
+https://live.metshop.top/huya/21059574
+#EXTINF:-1 tvg-name="天龙八部" tvg-id="天龙八部" group-title="中文轮播",天龙八部
+https://live.metshop.top/yy/1351814644
+#EXTINF:-1 tvg-name="射雕英雄传" tvg-id="射雕英雄传" group-title="中文轮播",射雕英雄传
+https://live.metshop.top/huya/23824164
+#EXTINF:-1 tvg-name="倚天屠龙记" tvg-id="倚天屠龙记" group-title="中文轮播",倚天屠龙记
+https://live.metshop.top/huya/23734246
