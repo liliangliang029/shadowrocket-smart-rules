@@ -78,6 +78,11 @@ def main():
     (ROOT/"modules").mkdir(parents=True,exist_ok=True); (ROOT/"reports").mkdir(parents=True,exist_ok=True)
     write_module(ROOT/"modules/Smart-Direct.module","Smart-Direct","China DIRECT (GMOogway+poohyeban+Vincent), AI/Apple removed",direct,"DIRECT",["GEOIP,CN,DIRECT"])
     write_module(ROOT/"modules/Smart-AI-Proxy.module","Smart-AI-Proxy","Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct",ai,"PROXY")
+    all_lines=["#!name=Smart-All",f"#!desc=Apple Intelligence/AI PROXY first, China DIRECT, FINAL PROXY. Updated {now} Rules:{len(ai)+len(direct)+2}","[Rule]"]
+    all_lines+=[f"{t},{v},PROXY" for t,v in sorted(ai)]
+    all_lines+=[f"{t},{v},DIRECT" for t,v in sorted(direct) if (t,v) not in ai]
+    all_lines+=["GEOIP,CN,DIRECT","FINAL,PROXY"]
+    (ROOT/"modules/Smart-All.module").write_text("\n".join(all_lines)+"\n",encoding="utf-8")
     report=[f"# Daily Report {now}","","## Sources","| Source | HTTP | Bytes | Rules | Bad lines |","|---|---|---|---|---|"]
     for n,u,s,b,c,bad in stats: report.append(f"| {n} | {s} | {b} | {c} | {bad} |")
     report+=[ "",f"- Smart-Direct rules: {len(direct)+1} (incl GEOIP,CN,DIRECT)",
