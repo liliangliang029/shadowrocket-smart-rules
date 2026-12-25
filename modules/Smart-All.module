@@ -1,11 +1,10 @@
 #!name=Smart-All
-#!desc=Apple Intelligence/AI PROXY first, China DIRECT, FINAL PROXY. Updated 2026-12-25 11:31 CST Rules:128993
+#!desc=Apple Intelligence/AI PROXY first, China DIRECT, FINAL PROXY. Updated 2026-12-25 11:49 CST Rules:128987
 [Rule]
 DOMAIN,antigravity.static.usercontent.goog,PROXY
 DOMAIN,apps5.oingo.com,PROXY
 DOMAIN,avail.googleflights.net,PROXY
 DOMAIN,browser-intake-datadoghq.com,PROXY
-DOMAIN,c.admob.com,PROXY
 DOMAIN,clickserve.cc-dt.com,PROXY
 DOMAIN,copilot.bing.com,PROXY
 DOMAIN,copilot.microsoft.com,PROXY
@@ -243,7 +242,6 @@ DOMAIN-SUFFIX,devsitetest.how,PROXY
 DOMAIN-SUFFIX,dialogflow.com,PROXY
 DOMAIN-SUFFIX,digitalassetlinks.org,PROXY
 DOMAIN-SUFFIX,docs.new,PROXY
-DOMAIN-SUFFIX,doubleclick.com,PROXY
 DOMAIN-SUFFIX,doubleclick.ne.jp,PROXY
 DOMAIN-SUFFIX,episodic.com,PROXY
 DOMAIN-SUFFIX,fastlane.ci,PROXY
@@ -309,7 +307,6 @@ DOMAIN-SUFFIX,googel.com,PROXY
 DOMAIN-SUFFIX,googil.com,PROXY
 DOMAIN-SUFFIX,googl.com,PROXY
 DOMAIN-SUFFIX,google-access.net,PROXY
-DOMAIN-SUFFIX,google-analytics.com,PROXY
 DOMAIN-SUFFIX,google-syndication.com,PROXY
 DOMAIN-SUFFIX,google.ad,PROXY
 DOMAIN-SUFFIX,google.ae,PROXY
@@ -9737,7 +9734,6 @@ DOMAIN-SUFFIX,acrel-microgrid.com,DIRECT
 DOMAIN-SUFFIX,acrel-znyf.com,DIRECT
 DOMAIN-SUFFIX,acrossmetals.com,DIRECT
 DOMAIN-SUFFIX,acroview.com,DIRECT
-DOMAIN-SUFFIX,acs.org,DIRECT
 DOMAIN-SUFFIX,acshoes.com,DIRECT
 DOMAIN-SUFFIX,acsrq.com,DIRECT
 DOMAIN-SUFFIX,act-telecom.com,DIRECT
@@ -10117,7 +10113,6 @@ DOMAIN-SUFFIX,agitationi.com,DIRECT
 DOMAIN-SUFFIX,agitekservice.com,DIRECT
 DOMAIN-SUFFIX,aglory.com,DIRECT
 DOMAIN-SUFFIX,agnaw.com,DIRECT
-DOMAIN-SUFFIX,agora.io,DIRECT
 DOMAIN-SUFFIX,agoralab.co,DIRECT
 DOMAIN-SUFFIX,agoramdn.com,DIRECT
 DOMAIN-SUFFIX,agpolis.com,DIRECT
@@ -11619,7 +11614,6 @@ DOMAIN-SUFFIX,amzndns-cn.net,DIRECT
 DOMAIN-SUFFIX,an1health.com,DIRECT
 DOMAIN-SUFFIX,an2.net,DIRECT
 DOMAIN-SUFFIX,an68.com,DIRECT
-DOMAIN-SUFFIX,analog.com,DIRECT
 DOMAIN-SUFFIX,analogfoundries.com,DIRECT
 DOMAIN-SUFFIX,analyscloud1.com,DIRECT
 DOMAIN-SUFFIX,analysysdata.com,DIRECT
