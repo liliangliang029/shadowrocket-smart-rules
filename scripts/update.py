@@ -17,10 +17,10 @@ SOURCES=[
  ("Vincent-proxy","https://raw.githubusercontent.com/Vincent-Loeng/shadowrocket-rules/release/proxy.list","PROXY"),
 ]
 # Apple Intelligence / Siri / Private Relay domains from user's own working config (verified in use), PROXY per user instruction
-APPLE=[("DOMAIN-KEYWORD","siri"),("DOMAIN-SUFFIX","apps.mzstatic.com"),("DOMAIN-SUFFIX","mask.icloud.com"),
+APPLE=[("DOMAIN-SUFFIX","siri.apple.com"),("DOMAIN-SUFFIX","apps.mzstatic.com"),("DOMAIN-SUFFIX","mask.icloud.com"),
 ("DOMAIN-SUFFIX","mask-h2.icloud.com"),("DOMAIN-SUFFIX","ls.apple.com"),("DOMAIN-SUFFIX","gateway.icloud.com"),
 ("DOMAIN-SUFFIX","gspe1-ssl.ls.apple.com"),("DOMAIN-SUFFIX","cp4.cloudflare.com"),
-("DOMAIN-SUFFIX","apple-relay.mask.apple-dns.net"),("DOMAIN-SUFFIX","apple-relay.tastly-edge.com"),
+("DOMAIN-SUFFIX","apple-relay.mask.apple-dns.net"),
 ("DOMAIN-SUFFIX","apple-relay.cloudflare.com"),("DOMAIN-SUFFIX","apple-relay.apple.com"),
 ("DOMAIN-SUFFIX","apple-relay.akamaized.net"),("DOMAIN-SUFFIX","apple-relay.fastly-edge.com"),
 ("DOMAIN-SUFFIX","smoot.apple.com"),("DOMAIN","mask.apple-dns.net"),("DOMAIN","mask-t.apple-dns.net"),
@@ -30,9 +30,9 @@ AI=[("DOMAIN-SUFFIX","openai.com"),("DOMAIN-SUFFIX","chatgpt.com"),("DOMAIN-SUFF
 ("DOMAIN","gemini.google.com"),("DOMAIN","aistudio.google.com"),("DOMAIN","generativelanguage.googleapis.com"),
 ("DOMAIN","copilot.microsoft.com"),("DOMAIN","copilot.bing.com"),("DOMAIN-SUFFIX","perplexity.ai"),
 ("DOMAIN-SUFFIX","grok.com"),("DOMAIN-SUFFIX","x.ai"),("DOMAIN-SUFFIX","poe.com"),
-("DOMAIN-SUFFIX","huggingface.co"),("DOMAIN-SUFFIX","mistral.ai")]
+("DOMAIN-SUFFIX","huggingface.co"),("DOMAIN-SUFFIX","mistral.ai"),("DOMAIN-SUFFIX","google.com"),("DOMAIN-SUFFIX","github.com"),("DOMAIN-SUFFIX","x.com"),("DOMAIN-SUFFIX","instagram.com"),("DOMAIN-SUFFIX","telegram.org"),("DOMAIN-SUFFIX","youtube.com")]
 CUSTOM_DIRECT=[("DOMAIN-SUFFIX",d) for d in ["douyin.com","douyinpic.com","douyinvod.com","bytedance.com","bytedns.net","bytecdn.cn","amemv.com","zijieapi.com","pstatp.com","volces.com","volccdn.com","iesdouyin.com","snssdk.com","toutiao.com","deepseek.com"]]
-BROAD={("DOMAIN-SUFFIX","apple.com"),("DOMAIN-SUFFIX","icloud.com"),("DOMAIN-SUFFIX","cloudflare.com"),("DOMAIN-SUFFIX","microsoft.com"),("DOMAIN-SUFFIX","google.com"),("DOMAIN-KEYWORD","apple"),("DOMAIN-KEYWORD","cloudflare")}
+BROAD={("DOMAIN-SUFFIX","apple.com"),("DOMAIN-SUFFIX","icloud.com"),("DOMAIN-SUFFIX","cloudflare.com"),("DOMAIN-SUFFIX","microsoft.com"),("DOMAIN-KEYWORD","apple"),("DOMAIN-KEYWORD","cloudflare")}
 VALID={"DOMAIN","DOMAIN-SUFFIX","DOMAIN-KEYWORD","IP-CIDR","IP-CIDR6","GEOIP","USER-AGENT"}
 def fetch(url):
     req=urllib.request.Request(url,headers={"User-Agent":"shadowrocket-smart-rules/1.0"})
@@ -51,6 +51,11 @@ def parse(text,policy):
         out.add((typ,val))
     return out,bad
 def is_parent(parent,child): return child==parent or child.endswith("."+parent)
+def fmt(t,v,policy):
+    if t in ("IP-CIDR","IP-CIDR6") or (":" in v and "/" in v):
+        t="IP-CIDR6" if ":" in v else "IP-CIDR"
+        return f"{t},{v},{policy},no-resolve"
+    return f"{t},{v},{policy}"
 def main():
     stats=[]; direct=set(CUSTOM_DIRECT); proxy_general=set(); ai=set(APPLE)|set(AI)
     for name,url,policy in SOURCES:
@@ -72,16 +77,16 @@ def main():
     now=datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M CST")
     def write_module(path,name,desc,rules,policy,extra=[]):
         lines=[f"#!name={name}",f"#!desc={desc} Updated {now} Rules:{len(rules)+len(extra)}","[Rule]"]
-        lines+=[f"{t},{v},{policy}" for t,v in sorted(rules)]
+        lines+=[fmt(t,v,policy) for t,v in sorted(rules)]
         lines+=extra
         path.write_text("\n".join(lines)+"\n",encoding="utf-8")
     (ROOT/"modules").mkdir(parents=True,exist_ok=True); (ROOT/"reports").mkdir(parents=True,exist_ok=True)
     write_module(ROOT/"modules/Smart-Direct.module","Smart-Direct","China DIRECT (GMOogway+poohyeban+Vincent), AI/Apple removed",direct,"DIRECT",["GEOIP,CN,DIRECT"])
     write_module(ROOT/"modules/Smart-AI-Proxy.module","Smart-AI-Proxy","Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct",ai,"PROXY")
     all_lines=["#!name=Smart-All",f"#!desc=Apple Intelligence/AI PROXY first, China DIRECT, FINAL PROXY. Updated {now} Rules:{len(ai)+len(direct)+2}","[Rule]"]
-    all_lines+=[f"{t},{v},PROXY" for t,v in sorted(ai)]
-    all_lines+=[f"{t},{v},DIRECT" for t,v in sorted(direct) if (t,v) not in ai]
-    all_lines+=["GEOIP,CN,DIRECT","FINAL,PROXY"]
+    all_lines+=[fmt(t,v,"PROXY") for t,v in sorted(ai)]
+    all_lines+=[fmt(t,v,"DIRECT") for t,v in sorted(direct) if (t,v) not in ai]
+    all_lines+=["GEOIP,LAN,DIRECT","GEOIP,CN,DIRECT","FINAL,PROXY"]
     (ROOT/"modules/Smart-All.module").write_text("\n".join(all_lines)+"\n",encoding="utf-8")
     report=[f"# Daily Report {now}","","## Sources","| Source | HTTP | Bytes | Rules | Bad lines |","|---|---|---|---|---|"]
     for n,u,s,b,c,bad in stats: report.append(f"| {n} | {s} | {b} | {c} | {bad} |")
