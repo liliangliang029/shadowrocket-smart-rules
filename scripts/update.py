@@ -30,7 +30,7 @@ AI=[("DOMAIN-SUFFIX","openai.com"),("DOMAIN-SUFFIX","chatgpt.com"),("DOMAIN-SUFF
 ("DOMAIN","gemini.google.com"),("DOMAIN","aistudio.google.com"),("DOMAIN","generativelanguage.googleapis.com"),
 ("DOMAIN","copilot.microsoft.com"),("DOMAIN","copilot.bing.com"),("DOMAIN-SUFFIX","perplexity.ai"),
 ("DOMAIN-SUFFIX","grok.com"),("DOMAIN-SUFFIX","x.ai"),("DOMAIN-SUFFIX","poe.com"),
-("DOMAIN-SUFFIX","huggingface.co"),("DOMAIN-SUFFIX","mistral.ai"),("DOMAIN-SUFFIX","google.com"),("DOMAIN-SUFFIX","github.com"),("DOMAIN-SUFFIX","x.com"),("DOMAIN-SUFFIX","instagram.com"),("DOMAIN-SUFFIX","telegram.org"),("DOMAIN-SUFFIX","youtube.com"),("DOMAIN-SUFFIX","githubusercontent.com"),("DOMAIN-SUFFIX","githubassets.com"),("DOMAIN-SUFFIX","github.io"),("DOMAIN-SUFFIX","twitter.com"),("DOMAIN-SUFFIX","twimg.com"),("DOMAIN-SUFFIX","t.co"),("DOMAIN-SUFFIX","cdninstagram.com"),("DOMAIN-SUFFIX","fbcdn.net"),("DOMAIN-SUFFIX","t.me"),("DOMAIN-SUFFIX","telegram.me"),("DOMAIN-SUFFIX","telegra.ph"),("IP-CIDR","91.108.4.0/22"),("IP-CIDR","91.108.8.0/22"),("IP-CIDR","91.108.12.0/22"),("IP-CIDR","91.108.16.0/22"),("IP-CIDR","91.108.56.0/22"),("IP-CIDR","149.154.160.0/20")]
+("DOMAIN-SUFFIX","huggingface.co"),("DOMAIN-SUFFIX","mistral.ai"),("DOMAIN-SUFFIX","google.com"),("DOMAIN-SUFFIX","github.com"),("DOMAIN-SUFFIX","x.com"),("DOMAIN-SUFFIX","instagram.com"),("DOMAIN-SUFFIX","telegram.org"),("DOMAIN-SUFFIX","youtube.com"),("DOMAIN-SUFFIX","githubusercontent.com"),("DOMAIN-SUFFIX","githubassets.com"),("DOMAIN-SUFFIX","github.io"),("DOMAIN-SUFFIX","twitter.com"),("DOMAIN-SUFFIX","twimg.com"),("DOMAIN-SUFFIX","t.co"),("DOMAIN-SUFFIX","cdninstagram.com"),("DOMAIN-SUFFIX","fbcdn.net"),("DOMAIN-SUFFIX","t.me"),("DOMAIN-SUFFIX","telegram.me"),("DOMAIN-SUFFIX","telegra.ph"),("IP-CIDR","91.108.4.0/22"),("IP-CIDR","91.108.8.0/22"),("IP-CIDR","91.108.12.0/22"),("IP-CIDR","91.108.16.0/22"),("IP-CIDR","91.108.56.0/22"),("IP-CIDR","149.154.160.0/20"),("DOMAIN-SUFFIX","sora.com"),("DOMAIN-SUFFIX","claude.com"),("DOMAIN-SUFFIX","claudeusercontent.com"),("DOMAIN-SUFFIX","notebooklm.google.com"),("DOMAIN-SUFFIX","labs.google"),("DOMAIN-SUFFIX","ytimg.com"),("DOMAIN-SUFFIX","googlevideo.com"),("DOMAIN-SUFFIX","youtu.be")]
 CUSTOM_DIRECT=[("DOMAIN-SUFFIX",d) for d in ["douyin.com","douyinpic.com","douyinvod.com","bytedance.com","bytedns.net","bytecdn.cn","amemv.com","zijieapi.com","pstatp.com","volces.com","volccdn.com","iesdouyin.com","snssdk.com","toutiao.com","deepseek.com"]]
 BROAD={("DOMAIN-SUFFIX","apple.com"),("DOMAIN-SUFFIX","icloud.com"),("DOMAIN-SUFFIX","cloudflare.com"),("DOMAIN-SUFFIX","microsoft.com"),("DOMAIN-KEYWORD","apple"),("DOMAIN-KEYWORD","cloudflare")}
 VALID={"DOMAIN","DOMAIN-SUFFIX","DOMAIN-KEYWORD","IP-CIDR","IP-CIDR6","GEOIP","USER-AGENT"}
@@ -75,8 +75,8 @@ def main():
     # also exact general-proxy conflicts reported, direct wins for China (domestic absolute)
     gen_conflict=direct & proxy_general
     # Round2 filters
-    ai={r for r in ai if not re.search(r"-cn\.(com|net|org)$",r[1]) and r[1] not in ("doubleclick.net","admob.com","googleadservices.com","googlesyndication.com") and not (r[0]=="IP-CIDR" and r[1].endswith("/32"))}
-    direct={r for r in direct if not re.match(r"(ad|ads|adash|adv)\.",r[1]) and "applog" not in r[1]}
+    ai={r for r in ai if not re.search(r"-cn\.(com|net|org)$",r[1]) and r[1] not in ("doubleclick.net","doubleclick.com","google-analytics.com","c.admob.com","admob.com","googleadservices.com","googlesyndication.com") and not (r[0]=="IP-CIDR" and r[1].endswith("/32"))}
+    direct={r for r in direct if r[1] not in ("acs.org","analog.com","agora.io") and not re.match(r"(ad|ads|adash|adv)\.",r[1]) and "applog" not in r[1]}
     def dedup(rules):
         suffix={v for t,v in rules if t=="DOMAIN-SUFFIX"}
         out=set()
