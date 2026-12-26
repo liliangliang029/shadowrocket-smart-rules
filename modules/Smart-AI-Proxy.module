@@ -1,5 +1,5 @@
 #!name=Smart-AI-Proxy
-#!desc=Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct Updated 2026-12-26 01:33 CST Rules:924
+#!desc=Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct Updated 2026-12-26 10:49 CST Rules:924
 [Rule]
 DOMAIN,antigravity.static.usercontent.goog,PROXY
 DOMAIN,apps5.oingo.com,PROXY
