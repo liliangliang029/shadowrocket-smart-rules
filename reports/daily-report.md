@@ -1,10 +1,10 @@
-# Daily Report 2026-12-27 00:48 CST
+# Daily Report 2026-12-27 10:22 CST
 
 ## Sources
 | Source | HTTP | Bytes | Rules | Bad lines |
 |---|---|---|---|---|
 | GMOogway-direct | 200 | 3629497 | 108049 | 52 |
-| GMOogway-proxy | 200 | 942018 | 26951 | 230 |
+| GMOogway-proxy | 200 | 943279 | 26987 | 230 |
 | poohyeban-China | 200 | 934448 | 26774 | 48 |
 | poohyeban-Google | 200 | 32285 | 1123 | 14 |
 | poohyeban-OpenAI | 200 | 32400 | 899 | 6 |
