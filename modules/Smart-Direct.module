@@ -1,5 +1,5 @@
 #!name=Smart-Direct
-#!desc=China DIRECT (GMOogway+poohyeban+Vincent), AI/Apple removed Updated 2026-12-28 01:18 CST Rules:128107
+#!desc=China DIRECT (GMOogway+poohyeban+Vincent), AI/Apple removed Updated 2026-12-28 10:44 CST Rules:128107
 [Rule]
 DOMAIN,api.blipsandchitz.me,DIRECT
 DOMAIN,apilog-web.acfun.cn,DIRECT
