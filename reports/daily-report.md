@@ -1,21 +1,21 @@
-# Daily Report 2026-12-29 05:26 CST
+# Daily Report 2026-12-29 12:36 CST
 
 ## Sources
 | Source | HTTP | Bytes | Rules | Bad lines |
 |---|---|---|---|---|
-| GMOogway-direct | 200 | 3629497 | 108049 | 52 |
-| GMOogway-proxy | 200 | 943279 | 26987 | 230 |
-| poohyeban-China | 200 | 934448 | 26774 | 48 |
-| poohyeban-Google | 200 | 32285 | 1123 | 14 |
+| GMOogway-direct | 200 | 3647420 | 108505 | 51 |
+| GMOogway-proxy | 200 | 947340 | 27093 | 230 |
+| poohyeban-China | 200 | 935735 | 26807 | 48 |
+| poohyeban-Google | 200 | 32732 | 1140 | 14 |
 | poohyeban-OpenAI | 200 | 32400 | 899 | 6 |
 | poohyeban-Claude | 200 | 733 | 24 | 0 |
 | Vincent-direct | 200 | 2872453 | 108045 | 49 |
 | Vincent-proxy | 200 | 767606 | 26871 | 73 |
 
-- Smart-Direct rules: 128107 (incl GEOIP,CN,DIRECT)
-- Smart-AI-Proxy rules: 924 (Apple custom 19, AI custom 48, plus poohyeban OpenAI/Claude/Google)
+- Smart-Direct rules: 128141 (incl GEOIP,CN,DIRECT)
+- Smart-AI-Proxy rules: 938 (Apple custom 19, AI custom 48, plus poohyeban OpenAI/Claude/Google)
 - Conflicts removed from DIRECT (AI/Apple wins): 2
-- Exact DIRECT vs general-PROXY overlaps (DIRECT kept, China absolute): 106
+- Exact DIRECT vs general-PROXY overlaps (DIRECT kept, China absolute): 107
 - Broad apple.com/icloud.com/cloudflare.com/microsoft.com/google.com suffix rules: excluded
 - DeepSeek: DIRECT (domestic, per spec)
 - Status: OK
