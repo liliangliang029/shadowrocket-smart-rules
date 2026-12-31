@@ -1,4 +1,4 @@
-# Daily Report 2026-12-31 11:30 CST
+# Daily Report 2027-01-01 02:32 CST
 
 ## Sources
 | Source | HTTP | Bytes | Rules | Bad lines |
@@ -10,7 +10,7 @@
 | poohyeban-OpenAI | 200 | 32400 | 899 | 6 |
 | poohyeban-Claude | 200 | 733 | 24 | 0 |
 | Vincent-direct | 200 | 2237469 | 0 | 108606 |
-| Vincent-proxy | 200 | 611215 | 0 | 27099 |
+| Vincent-proxy | 200 | 611366 | 0 | 27106 |
 
 - Smart-Direct rules: 128156 (incl GEOIP,CN,DIRECT)
 - Smart-AI-Proxy rules: 941 (Apple custom 19, AI custom 48, plus poohyeban OpenAI/Claude/Google)
