@@ -1,5 +1,5 @@
 #!name=Smart-AI-Proxy
-#!desc=Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct Updated 2026-12-31 02:21 CST Rules:939
+#!desc=Apple Intelligence + AI PROXY - put this module ABOVE Smart-Direct Updated 2026-12-31 11:30 CST Rules:941
 [Rule]
 DOMAIN,antigravity.static.usercontent.goog,PROXY
 DOMAIN,apps5.oingo.com,PROXY
@@ -49,6 +49,7 @@ DOMAIN-SUFFIX,466453.com,PROXY
 DOMAIN-SUFFIX,actifio.com,PROXY
 DOMAIN-SUFFIX,adgoogle.net,PROXY
 DOMAIN-SUFFIX,admeld.com,PROXY
+DOMAIN-SUFFIX,adsbygoogle.com,PROXY
 DOMAIN-SUFFIX,adsense.com,PROXY
 DOMAIN-SUFFIX,adsensecustomsearchads.com,PROXY
 DOMAIN-SUFFIX,adsenseformobileapps.com,PROXY
@@ -526,6 +527,7 @@ DOMAIN-SUFFIX,googleearth.com,PROXY
 DOMAIN-SUFFIX,googlefiber.com,PROXY
 DOMAIN-SUFFIX,googlefiber.net,PROXY
 DOMAIN-SUFFIX,googlefinland.com,PROXY
+DOMAIN-SUFFIX,googlegroups.com,PROXY
 DOMAIN-SUFFIX,googlemail.com,PROXY
 DOMAIN-SUFFIX,googlemaps.com,PROXY
 DOMAIN-SUFFIX,googleoptimize.com,PROXY
